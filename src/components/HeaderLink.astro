@@ -9,16 +9,55 @@ const subpath = pathname.match(/[^\/]+/g);
 const isActive = href === pathname || href === '/' + (subpath?.[0] || '');
 ---
 
-<a href={href} class:list={[className, { active: isActive }]} {...props}>
-	<slot />
+<a
+	href={href}
+	class:list={['nav-link', className, { active: isActive }]}
+	aria-current={isActive ? 'page' : undefined}
+	{...props}
+>
+	<span class="label">
+		<slot />
+	</span>
 </a>
+
 <style>
-	a {
+	.nav-link {
+		position: relative;
 		display: inline-block;
+		padding: 0.25rem 0;
+		color: rgb(var(--gray));
 		text-decoration: none;
+		font-size: 0.9rem;
+		transition: color 0.2s ease;
 	}
-	a.active {
-		font-weight: bolder;
-		text-decoration: underline;
+
+	.nav-link:hover {
+		color: rgb(var(--black));
+	}
+
+	/* Línea editorial (no underline clásico) */
+	.nav-link::after {
+		content: '';
+		position: absolute;
+		left: 0;
+		bottom: -2px;
+		width: 0%;
+		height: 2px;
+		background-image: var(--accent-gradient);
+		transition: width 0.25s ease;
+	}
+
+	.nav-link:hover::after {
+		width: 100%;
+	}
+
+	/* Estado activo */
+	.nav-link.active {
+		color: rgb(var(--black));
+		font-weight: 600;
+	}
+
+	.nav-link.active::after {
+		width: 100%;
 	}
 </style>

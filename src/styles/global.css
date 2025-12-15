@@ -1,36 +1,39 @@
 /*
-  The CSS in this style tag is based off of Bear Blog's default CSS.
-  https://github.com/HermanMartinus/bearblog/blob/297026a877bc2ab2b3bdfbd6b9f7961c350917dd/templates/styles/blog/default.css
-  License MIT: https://github.com/HermanMartinus/bearblog/blob/master/LICENSE.md
- */
+  The CSS in this style tag is based off of Bear Blog's default CSS.
+  https://github.com/HermanMartinus/bearblog/blob/297026a877bc2ab2b3bdfbd6b9f7961c350917dd/templates/styles/blog/default.css
+  License MIT: https://github.com/HermanMartinus/bearblog/blob/master/LICENSE.md
+ */
 
 :root {
-	--accent: #2337ff;
-	--accent-dark: #000d8a;
-	--black: 15, 18, 25;
-	--gray: 96, 115, 159;
-	--gray-light: 229, 233, 240;
-	--gray-dark: 34, 41, 57;
+	/* COLORES PRINCIPALES (Tech y Contraste Alto) */
+	--accent: #00ADB5; /* Verde Cian Intenso: Moderno y de alto contraste */
+	--accent-dark: #007A80;
+	
+	/* Tonos Oscuros */
+	--black: 30, 30, 30; /* Negro muy oscuro, menos duro que el puro */
+	--gray-dark: 57, 62, 70; /* Gris carbón */
+	
+	/* Tonos de Contenido/Fondo */
+	--gray: 110, 120, 140; /* Gris para subtítulos y fecha */
+	--gray-light: 245, 248, 250; /* Blanco roto / Fondo suave */
+	
+	/* Gradientes para el 'Hero' y Fondos */
+	--accent-gradient: linear-gradient(
+		45deg, 
+		rgb(0, 173, 181) 0%, 
+		rgb(78, 222, 230) 50%, 
+		rgb(0, 173, 181) 100%
+	);
 	--gray-gradient: rgba(var(--gray-light), 50%), #fff;
-	--box-shadow:
-		0 2px 6px rgba(var(--gray), 25%), 0 8px 24px rgba(var(--gray), 33%), 0 16px 32px
-		rgba(var(--gray), 33%);
+
+	/* Sombra (Más sutil y profesional) */
+	--box-shadow: 0 4px 12px rgba(var(--gray-dark), 10%);
 }
-@font-face {
-	font-family: "Atkinson";
-	src: url("/fonts/atkinson-regular.woff") format("woff");
-	font-weight: 400;
-	font-style: normal;
-	font-display: swap;
-}
-@font-face {
-	font-family: "Atkinson";
-	src: url("/fonts/atkinson-bold.woff") format("woff");
-	font-weight: 700;
-	font-style: normal;
-	font-display: swap;
-}
+
+/* --- REGLAS GLOBALES --- */
+
 body {
+    /* Manteniendo la fuente, ya pre-cargada */
 	font-family: "Atkinson", sans-serif;
 	margin: 0;
 	padding: 0;
@@ -40,102 +43,105 @@ body {
 	word-wrap: break-word;
 	overflow-wrap: break-word;
 	color: rgb(var(--gray-dark));
-	font-size: 20px;
-	line-height: 1.7;
+	font-size: 18px; /* Ligeramente más pequeño para más densidad en el contenido */
+	line-height: 1.6; /* Ligeramente más compacto */
 }
 main {
-	width: 720px;
+	width: 800px; /* Un poco más de ancho para mejor lectura de código */
 	max-width: calc(100% - 2em);
 	margin: auto;
 	padding: 3em 1em;
 }
+
+/* --- TIPOGRAFÍA Y TÍTULOS --- */
+
+/* Ajustamos las proporciones de los títulos (Manteniendo la escala modular) */
+h1 { font-size: 3.2em; line-height: 1.1; }
+h2 { font-size: 2.4em; }
+h3 { font-size: 1.8em; }
+h4 { font-size: 1.4em; }
+
 h1,
 h2,
 h3,
 h4,
 h5,
 h6 {
-	margin: 0 0 0.5rem 0;
+	margin: 1.5rem 0 0.75rem 0; /* Más espacio arriba y abajo para separar secciones */
 	color: rgb(var(--black));
 	line-height: 1.2;
 }
-h1 {
-	font-size: 3.052em;
+
+p {
+	margin-bottom: 1.5em; /* Más espacio entre párrafos para mejor lectura */
 }
-h2 {
-	font-size: 2.441em;
+
+/* --- CÓDIGO Y ELEMENTOS TÉCNICOS --- */
+
+code {
+	padding: 3px 6px;
+	background-color: rgba(var(--accent), 0.1); /* Código resaltado con un toque de acento */
+	color: rgb(var(--gray-dark)); 
+	border-radius: 4px;
+	font-size: 0.9em;
 }
-h3 {
-	font-size: 1.953em;
+
+pre {
+	padding: 1.5em;
+	border-radius: 8px;
+	background-color: rgb(var(--gray-dark)); /* Fondo oscuro para bloques de código (Terminal look) */
+	color: white;
+	overflow-x: auto; /* Scroll horizontal si el código es muy largo */
 }
-h4 {
-	font-size: 1.563em;
+
+pre > code {
+	all: unset;
+    font-family: monospace;
 }
-h5 {
-	font-size: 1.25em;
-}
-strong,
-b {
-	font-weight: 700;
-}
+
+/* --- ENLACES Y CITA --- */
+
 a {
 	color: var(--accent);
+	text-decoration: none;
+	transition: color 0.3s ease;
 }
+
 a:hover {
-	color: var(--accent);
+	color: var(--accent-dark);
+	text-decoration: underline;
 }
-p {
-	margin-bottom: 1em;
+
+blockquote {
+	border-left: 5px solid var(--accent); /* Borde más grueso y del nuevo color */
+	padding: 0 0 0 20px;
+	margin: 2em 0;
+	font-size: 1.2em; /* Ligeramente más pequeño, se enfoca más en el borde */
 }
-.prose p {
-	margin-bottom: 2em;
-}
-textarea {
-	width: 100%;
-	font-size: 16px;
-}
-input {
-	font-size: 16px;
-}
-table {
-	width: 100%;
-}
+
+/* --- IMÁGENES Y MEDIA --- */
+
 img {
 	max-width: 100%;
 	height: auto;
 	border-radius: 8px;
+	box-shadow: 0 4px 10px rgba(var(--black), 10%); /* Sombra suave en imágenes */
 }
-code {
-	padding: 2px 5px;
-	background-color: rgb(var(--gray-light));
-	border-radius: 2px;
-}
-pre {
-	padding: 1.5em;
-	border-radius: 8px;
-}
-pre > code {
-	all: unset;
-}
-blockquote {
-	border-left: 4px solid var(--accent);
-	padding: 0 0 0 20px;
-	margin: 0;
-	font-size: 1.333em;
-}
-hr {
-	border: none;
-	border-top: 1px solid rgb(var(--gray-light));
-}
+
+/* --- MEDIA QUERIES (Móvil) --- */
+
 @media (max-width: 720px) {
 	body {
-		font-size: 18px;
+		font-size: 17px; /* Aún más compacto en móvil */
 	}
 	main {
 		padding: 1em;
 	}
+    h1 { font-size: 2.5em; }
+    h2 { font-size: 2em; }
 }
 
+/* El resto del código (.sr-only, etc.) se mantiene igual */
 .sr-only {
 	border: 0;
 	padding: 0;
@@ -144,12 +150,8 @@ hr {
 	height: 1px;
 	width: 1px;
 	overflow: hidden;
-	/* IE6, IE7 - a 0 height clip, off to the bottom right of the visible 1px box */
 	clip: rect(1px 1px 1px 1px);
-	/* maybe deprecated but we need to support legacy browsers */
 	clip: rect(1px, 1px, 1px, 1px);
-	/* modern browsers, clip-path works inwards from each corner */
 	clip-path: inset(50%);
-	/* added line to stop words getting smushed together (as they go onto separate lines and some screen readers do not understand line feeds as a space */
 	white-space: nowrap;
 }
