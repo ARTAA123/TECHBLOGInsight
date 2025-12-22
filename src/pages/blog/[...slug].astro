@@ -4,6 +4,7 @@ import BlogPost from '../../layouts/BlogPost.astro';
 
 export async function getStaticPaths() {
 	const posts = await getCollection('blog');
+	console.log('Posts in getStaticPaths:', posts.map(p => ({ id: p.id, slug: p.slug })));
 	return posts.map((post) => ({
 		params: { slug: post.id },
 		props: post,
