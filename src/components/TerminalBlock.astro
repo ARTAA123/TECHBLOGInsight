@@ -1,0 +1,125 @@
+---
+interface Props {
+  title?: string;
+  lines: string[];
+}
+
+const { title = "root@fedora:~", lines } = Astro.props;
+---
+
+<div class="terminal-window">
+  <div class="terminal-header">
+    <div class="buttons">
+      <span class="btn red"></span>
+      <span class="btn yellow"></span>
+      <span class="btn green"></span>
+    </div>
+    <div class="title">{title}</div>
+  </div>
+
+  <div class="terminal-body">
+    {lines.map((line) => (
+      <div class="cmd-line">
+        <span class="prompt">$</span>
+        <span class="cmd">{line}</span>
+      </div>
+    ))}
+  </div>
+</div>
+
+<style>
+  /* Contenedor Principal */
+  .terminal-window {
+    background-color: rgb(var(--black)); /* Usa tu variable --black */
+    border-radius: 8px;
+    box-shadow: var(--box-shadow);
+    margin: 2rem 0;
+    overflow: hidden; /* Mantiene las esquinas redondeadas */
+    border: 1px solid rgba(var(--gray-dark), 0.5); /* Borde sutil */
+    font-family: 'Courier New', Courier, monospace; /* Fuente mono clásica */
+  }
+
+  /* Cabecera (Barra de título) */
+  .terminal-header {
+    background-color: rgba(var(--gray-dark), 0.4); /* Un poco más claro que el fondo */
+    padding: 10px 15px;
+    display: flex;
+    align-items: center;
+    border-bottom: 1px solid rgba(var(--gray-dark), 0.5);
+    position: relative;
+  }
+
+  /* Botones estilo semáforo */
+  .buttons {
+    display: flex;
+    gap: 8px;
+    position: absolute; /* Para que el título quede centrado absoluto */
+    left: 15px;
+  }
+
+  .btn {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+  }
+
+  .btn.red { background-color: #ff5f56; }
+  .btn.yellow { background-color: #ffbd2e; }
+  .btn.green { background-color: #27c93f; }
+
+  /* Título centrado */
+  .title {
+    width: 100%;
+    text-align: center;
+    color: rgb(var(--gray));
+    font-size: 0.85rem;
+    font-weight: bold;
+  }
+
+  /* Cuerpo de la terminal */
+  .terminal-body {
+    padding: 1.5rem;
+    color: #e0e0e0; /* Texto casi blanco */
+    font-size: 0.95rem;
+    line-height: 1.6;
+    overflow-x: auto; /* CRÍTICO: Permite scroll horizontal en móviles */
+  }
+
+  /* Líneas de comando */
+  .cmd-line {
+    display: flex;
+    margin-bottom: 0.5rem;
+    white-space: pre; /* Mantiene los espacios, fuerza scroll si es muy largo */
+  }
+
+  /* El símbolo $ */
+  .prompt {
+    color: var(--accent); /* Usa tu Cian Intenso (#00ADB5) */
+    margin-right: 12px;
+    user-select: none; /* Para que al copiar el código no se copie el $ */
+    font-weight: bold;
+  }
+
+  .cmd {
+    font-family: monospace;
+  }
+
+  /* Adaptación Móvil Específica */
+  @media (max-width: 720px) {
+    .terminal-window {
+      margin: 1.5rem -1rem; /* En móviles muy pequeños, aprovecha los bordes */
+      border-radius: 0; /* Opcional: cuadrar bordes en pantallas muy chicas */
+      border-left: none;
+      border-right: none;
+    }
+    
+    .terminal-body {
+      padding: 1rem;
+      font-size: 0.85rem; /* Texto un poco más pequeño para que quepa más */
+    }
+    
+    .title {
+      text-align: right; /* En móvil movemos el titulo para no chocar con botones */
+    }
+  }
+</style>
